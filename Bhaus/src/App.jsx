@@ -1,121 +1,102 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState } from 'react'
+import Login from './pages/Login.jsx'
+import Register from './pages/Register.jsx'
+
+const REGISTERED_TENANTS_KEY = 'bhaus.registeredTenants'
 
 function App() {
-  const [count, setCount] = useState(0)
+  // Keep tenant accounts saved in this browser available after refresh.
+  const [accounts, setAccounts] = useState(() => {
+    const savedAccounts = localStorage.getItem(REGISTERED_TENANTS_KEY)
+    return savedAccounts ? JSON.parse(savedAccounts) : []
+  })
+  // Switch between the only two pages in this front-end.
+  const [authScreen, setAuthScreen] = useState('login')
+  // Show form feedback without navigating to an unbuilt dashboard.
+  const [notice, setNotice] = useState('')
+
+  // Update the browser tab title to match the visible form.
+  useEffect(() => {
+    document.title =
+      authScreen === 'register' ? 'Create account | BHAUS' : 'Sign in | BHAUS'
+  }, [authScreen])
+
+  function showAuthScreen(screen) {
+    setNotice('')
+    setAuthScreen(screen)
+  }
+
+  function showRegistrationSuccess() {
+    setNotice('Your account was created. You can sign in now.')
+    setAuthScreen('login')
+  }
+
+  function registerTenant(tenantDetails, password) {
+    const normalizedEmail = tenantDetails.email.trim().toLowerCase()
+    const emailAlreadyUsed = accounts.some(
+      (account) => account.tenant.email.toLowerCase() === normalizedEmail,
+    )
+
+    if (emailAlreadyUsed) {
+      return { success: false, error: 'An account already uses this email.' }
+    }
+
+    const nextTenant = {
+      tenantID: `TEN-${String(accounts.length + 1).padStart(3, '0')}`,
+      fullName: tenantDetails.fullName.trim(),
+      email: normalizedEmail,
+      contactNumber: tenantDetails.contactNumber.trim(),
+    }
+    const nextAccounts = [
+      ...accounts,
+      { tenant: nextTenant, password },
+    ]
+
+    try {
+      localStorage.setItem(
+        REGISTERED_TENANTS_KEY,
+        JSON.stringify(nextAccounts),
+      )
+    } catch (error) {
+      console.error('Unable to save the tenant account in this browser.', error)
+      return {
+        success: false,
+        error: 'This browser could not save the account. Check storage settings and try again.',
+      }
+    }
+
+    setAccounts(nextAccounts)
+    return { success: true }
+  }
+
+  function loginTenant(email, password) {
+    const normalizedEmail = email.trim().toLowerCase()
+    const account = accounts.find(
+      (item) =>
+        item.tenant.email.toLowerCase() === normalizedEmail &&
+        item.password === password,
+    )
+
+    return Boolean(account)
+  }
+
+  if (authScreen === 'register') {
+    return (
+      <Register
+        onSwitch={showAuthScreen}
+        onRegister={registerTenant}
+        onRegistered={showRegistrationSuccess}
+      />
+    )
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <Login
+      onSwitch={showAuthScreen}
+      onLogin={loginTenant}
+      notice={notice}
+      setNotice={setNotice}
+    />
   )
 }
 
