@@ -1,7 +1,8 @@
 :root {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #2b1a1e;
-  background: #fdf3f5;
+  color: var(--color-text);
+  background: var(--color-page);
+  color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -9,20 +10,46 @@
 
   --color-primary: #8b1233;
   --color-primary-dark: #70102b;
-  --color-rose: #fbe4e8;
-  --color-page: #fdf3f5;
+  --color-link: #8b1233;
+  --color-on-primary: #fff;
+  --color-accent-soft: #f6e9ed;
+  --color-glow: rgba(246, 233, 237, 0.82);
+  --color-page: #faf6f4;
   --color-surface: #fff;
-  --color-text: #2b1a1e;
-  --color-muted: #7d6a70;
-  --color-border: #ebd2d8;
-  --color-success: #217a50;
-  --color-warning: #9a5b08;
-  --color-danger: #b42332;
-  --color-info: #2363a5;
+  --color-text: #33252a;
+  --color-muted: #74666b;
+  --color-border: #e9dfe1;
+  --color-focus: #ad5068;
+  --color-selection-text: #70102b;
+  --color-success: #2f6d4f;
+  --color-warning: #825a17;
+  --color-danger: #a3343f;
+  --color-info: #3d6381;
 
   --radius-control: 10px;
   --radius-card: 14px;
   --radius-pill: 999px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #8b1233;
+  --color-primary-dark: #a32548;
+  --color-link: #f08ca4;
+  --color-on-primary: #fff;
+  --color-accent-soft: #482932;
+  --color-glow: rgba(139, 18, 51, 0.2);
+  --color-page: #191619;
+  --color-surface: #241f22;
+  --color-text: #f4ecee;
+  --color-muted: #c4b8bc;
+  --color-border: #493a3f;
+  --color-focus: #ef9caf;
+  --color-selection-text: #f4bfca;
+  --color-success: #82c99a;
+  --color-warning: #e7bd72;
+  --color-danger: #f08c96;
+  --color-info: #93bce0;
 }
 
 * {
@@ -47,11 +74,11 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #c65474;
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 
 ::selection {
-  color: var(--color-primary-dark);
-  background: var(--color-rose);
+  color: var(--color-selection-text);
+  background: var(--color-accent-soft);
 }

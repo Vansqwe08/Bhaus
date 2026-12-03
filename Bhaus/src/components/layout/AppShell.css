@@ -49,8 +49,8 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: var(--color-primary);
-  background: var(--color-rose);
+  color: var(--color-link);
+  background: var(--color-accent-soft);
   font-weight: 800;
 }
 
@@ -99,6 +99,16 @@
     min-height: 38px;
     padding: 7px 12px;
     font-size: 12px;
+  }
+
+  .app-header__account .theme-toggle {
+    width: 38px;
+    min-height: 38px;
+    padding: 0;
+  }
+
+  .app-header__account .theme-toggle > span:last-child {
+    display: none;
   }
 
   .app-main {

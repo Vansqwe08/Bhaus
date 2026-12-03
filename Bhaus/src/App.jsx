@@ -5,10 +5,23 @@ import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 
 const REGISTERED_TENANTS_KEY = 'bhaus.registeredTenants'
+const THEME_STORAGE_KEY = 'bhaus.theme'
 
 function readStoredAccounts() {
   const savedAccounts = localStorage.getItem(REGISTERED_TENANTS_KEY)
   return savedAccounts ? JSON.parse(savedAccounts) : []
+}
+
+function readSavedTheme() {
+  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY)
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    return savedTheme
+  }
+
+  return window.matchMedia &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light'
 }
 
 function App() {
@@ -20,6 +33,8 @@ function App() {
   const [authScreen, setAuthScreen] = useState('login')
   // Show short success feedback after registration or sign-in.
   const [toast, setToast] = useState({ message: '', type: 'success' })
+  // Use the saved theme, falling back to the device's color preference.
+  const [theme, setTheme] = useState(readSavedTheme)
 
   // Keep the browser tab title aligned with the visible page.
   useEffect(() => {
@@ -29,6 +44,17 @@ function App() {
         ? 'Create account | BHAUS'
         : 'Sign in | BHAUS'
   }, [authScreen, currentUser])
+
+  // Apply the selected theme and preserve it for the next visit.
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme)
+    } catch (error) {
+      console.error('Unable to save the theme preference in this browser.', error)
+    }
+  }, [theme])
 
   // Dismiss dashboard feedback after a short delay and clear the timer on changes.
   useEffect(() => {
@@ -115,12 +141,18 @@ function App() {
     setToast({ message: '', type: 'success' })
   }
 
+  function toggleTheme() {
+    setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark'))
+  }
+
   if (authScreen === 'register') {
     return (
       <Register
         onSwitch={showAuthScreen}
         onRegister={registerTenant}
         onRegistered={showRegistrationSuccess}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
     )
   }
@@ -131,6 +163,8 @@ function App() {
         onSwitch={showAuthScreen}
         onLogin={loginTenant}
         notice={toast.message}
+        theme={theme}
+        onToggleTheme={toggleTheme}
         setNotice={(message) =>
           setToast({ message, type: message ? 'success' : 'error' })
         }
@@ -139,7 +173,13 @@ function App() {
   }
 
   return (
-    <AppShell tenant={currentUser} onLogout={logout} toast={toast}>
+    <AppShell
+      tenant={currentUser}
+      onLogout={logout}
+      toast={toast}
+      theme={theme}
+      onToggleTheme={toggleTheme}
+    >
       <Dashboard tenant={currentUser} />
     </AppShell>
   )

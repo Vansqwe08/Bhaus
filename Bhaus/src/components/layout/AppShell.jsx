@@ -1,8 +1,9 @@
 import Button from '../ui/Button.jsx'
+import ThemeToggle from '../ui/ThemeToggle.jsx'
 import Toast from '../ui/Toast.jsx'
 import './AppShell.css'
 
-function AppShell({ tenant, onLogout, toast, children }) {
+function AppShell({ tenant, onLogout, toast, theme, onToggleTheme, children }) {
   return (
     <div className="app-shell">
       <header className="app-header">
@@ -16,6 +17,7 @@ function AppShell({ tenant, onLogout, toast, children }) {
           </span>
         </a>
         <div className="app-header__account">
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <div className="profile-avatar" aria-hidden="true">
             {tenant.fullName.charAt(0).toUpperCase()}
           </div>

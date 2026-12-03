@@ -1,9 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import Button from '../components/ui/Button.jsx'
 import FormField from '../components/ui/FormField.jsx'
+import ThemeToggle from '../components/ui/ThemeToggle.jsx'
 import './AuthPages.css'
 
-function Register({ onSwitch, onRegister, onRegistered }) {
+function Register({
+  onSwitch,
+  onRegister,
+  onRegistered,
+  theme,
+  onToggleTheme,
+}) {
   // Keep each registration input controlled by React state.
   const [form, setForm] = useState({
     fullName: '',
@@ -79,8 +86,11 @@ function Register({ onSwitch, onRegister, onRegistered }) {
   return (
     <main className="login-screen">
       <section className="login-card register-card" aria-labelledby="register-title">
-        <div className="brand-mark" aria-hidden="true">
-          B
+        <div className="auth-card__topbar">
+          <div className="brand-mark" aria-hidden="true">
+            B
+          </div>
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         </div>
         <p className="eyebrow">BHAUS · TENANT REGISTRATION</p>
         <h1 id="register-title">Make yourself at home.</h1>

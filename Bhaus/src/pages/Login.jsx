@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import Button from '../components/ui/Button.jsx'
 import FormField from '../components/ui/FormField.jsx'
+import ThemeToggle from '../components/ui/ThemeToggle.jsx'
 import './AuthPages.css'
 
-function Login({ onSwitch, onLogin, notice, setNotice }) {
+function Login({ onSwitch, onLogin, notice, setNotice, theme, onToggleTheme }) {
   // Keep the login form fields controlled by React state.
   const [form, setForm] = useState({
     email: '',
@@ -54,8 +55,11 @@ function Login({ onSwitch, onLogin, notice, setNotice }) {
   return (
     <main className="login-screen">
       <section className="login-card" aria-labelledby="login-title">
-        <div className="brand-mark" aria-hidden="true">
-          B
+        <div className="auth-card__topbar">
+          <div className="brand-mark" aria-hidden="true">
+            B
+          </div>
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         </div>
         <p className="eyebrow">BHAUS · BOARDING HOUSE ADMIN</p>
         <h1 id="login-title">Welcome home.</h1>

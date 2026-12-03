@@ -14,7 +14,7 @@
   place-items: center;
   border-radius: 50%;
   color: var(--color-primary);
-  background: var(--color-rose);
+  background: var(--color-accent-soft);
   font-size: 22px;
   font-weight: 700;
 }

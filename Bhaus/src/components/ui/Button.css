@@ -23,7 +23,7 @@
 }
 
 .button--primary {
-  color: #fff;
+  color: var(--color-on-primary);
   background: var(--color-primary);
 }
 
@@ -32,11 +32,11 @@
 }
 
 .button--secondary {
-  color: var(--color-primary);
-  background: #fff;
+  color: var(--color-link);
+  background: var(--color-surface);
   border-color: var(--color-border);
 }
 
 .button--secondary:hover:not(:disabled) {
-  background: var(--color-rose);
+  background: var(--color-accent-soft);
 }
