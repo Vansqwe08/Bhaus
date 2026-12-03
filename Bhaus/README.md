@@ -1,8 +1,8 @@
 # BHAUS
 
-BHAUS currently contains tenant sign-in and registration pages built with
-React, Vite, and plain CSS. There is no backend; tenant accounts are stored in
-the current browser only.
+BHAUS currently contains tenant sign-in and registration pages plus a tenant
+dashboard built with React, Vite, and plain CSS. There is no backend; tenant
+accounts are stored in the current browser only.
 
 ## Run locally
 

@@ -49,7 +49,6 @@ function Login({ onSwitch, onLogin, notice, setNotice }) {
     }
 
     setErrors({})
-    setNotice('Sign-in successful.')
   }
 
   return (
